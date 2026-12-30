@@ -1,0 +1,38 @@
+[project]
+name = "northcharts-api"
+version = "0.1.0"
+description = "NorthChartsApp local API: projects, drafts, versions."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn[standard]>=0.29,<1.0",
+  "sqlalchemy>=2.0,<3.0",
+  "pydantic>=2.6,<3.0",
+  "pydantic-settings>=2.2,<3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+# FastAPI resolves dependencies with Depends() in defaults; that is its documented pattern.
+[tool.ruff.lint.per-file-ignores]
+"app/routers/*.py" = ["B008"]
+"app/main_deps.py" = ["B008"]

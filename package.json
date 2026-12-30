@@ -1,0 +1,25 @@
+{
+  "name": "northcharts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NorthChartsApp workspace root",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "dev:web": "pnpm --filter @northcharts/web dev",
+    "build": "pnpm --filter @northcharts/web build",
+    "test:web": "pnpm --filter @northcharts/web test && pnpm --filter @northcharts/web typecheck",
+    "test:api": "cd apps/api && PYTHONPATH=. python -m pytest tests",
+    "test": "pnpm test:web && pnpm test:api",
+    "test:e2e": "playwright test",
+    "lint": "pnpm --filter @northcharts/web lint"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.48.2"
+  }
+}

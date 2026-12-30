@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.egg-info/
+
+# Build output
+apps/web/dist/
+apps/web/coverage/
+*.log
+
+# Local data: never commit real projects or backups
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Added during Git initialization
+/apps/api/.venv/

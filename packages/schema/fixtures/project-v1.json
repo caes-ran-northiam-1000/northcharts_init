@@ -1,0 +1,31 @@
+{
+  "format": "northcharts.project",
+  "formatVersion": 1,
+  "name": "Shared schema fixture",
+  "description": "Canonical cross-validator fixture for NorthCharts project format v1.",
+  "datasets": [
+    {
+      "id": "ds_fixture",
+      "name": "Quarterly performance",
+      "fields": [
+        { "id": "field_period", "name": "Quarter", "role": "category" },
+        { "id": "field_revenue", "name": "Revenue", "role": "measure", "unit": "$M" }
+      ],
+      "records": [
+        { "id": "record_q1", "values": { "field_period": "Q1", "field_revenue": 18.5 } },
+        { "id": "record_q2", "values": { "field_period": "Q2", "field_revenue": 22 } },
+        { "id": "record_q3", "values": { "field_period": "Q3", "field_revenue": 19.75 } },
+        { "id": "record_q4", "values": { "field_period": "Q4", "field_revenue": 26.4 } }
+      ]
+    }
+  ],
+  "artefacts": [
+    {
+      "id": "art_fixture",
+      "type": "line",
+      "datasetId": "ds_fixture",
+      "mapping": { "category": "field_period", "measure": "field_revenue" },
+      "style": { "title": "Quarterly revenue", "palette": "indigo", "legend": false, "showValues": true }
+    }
+  ]
+}
